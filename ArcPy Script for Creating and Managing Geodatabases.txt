@@ -1,0 +1,28 @@
+import arcpy
+
+# Set the folder where we will work
+arcpy.env.workspace = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\2.5"
+
+# Name of the new geodatabase
+gdb_name = "MyGISData123.gdb"
+
+# Create the geodatabase
+arcpy.CreateFileGDB_management(arcpy.env.workspace, gdb_name)
+
+print("Geodatabase created!")
+
+# Folder where your shapefiles are saved
+shapefile_folder = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\2.3\USA State"
+
+# Full path to the geodatabase we created
+gdb_path = arcpy.env.workspace + "\\" + gdb_name
+
+# Set the workspace to the shapefile folder
+arcpy.env.workspace = shapefile_folder
+
+# Import all shapefiles one by one
+for shp in arcpy.ListFiles("*.shp"):
+    arcpy.FeatureClassToGeodatabase_conversion(shp, gdb_path)
+    print(f"Imported {shp}")
+
+print("All shapefiles imported!")

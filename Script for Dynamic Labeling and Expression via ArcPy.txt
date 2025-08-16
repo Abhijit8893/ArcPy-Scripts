@@ -1,0 +1,29 @@
+import arcpy
+
+# Access current ArcGIS Pro project and map
+aprx = arcpy.mp.ArcGISProject("CURRENT")
+map_obj = aprx.listMaps()[0]
+
+# Path to the rainfall shapefile
+shapefile_path = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\4.6\India_Annual_Rainfall_(2024).shp"
+
+# Path to a saved layer file (.lyrx) with rainfall symbology
+symbology_layer = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\4.6\India_Annual_Rainfall_(2024).lyrx"
+
+# Add the rainfall shapefile to the map
+layer = map_obj.addDataFromPath(shapefile_path)
+
+# Apply symbology from template .lyrx
+arcpy.ApplySymbologyFromLayer_management(layer, symbology_layer)
+
+# Enable labeling and apply custom expression
+layer.showLabels = True
+label_class = layer.listLabelClasses()[0]
+label_class.expression = "$feature.STATE + ': ' + Text($feature.Rainfallmm) + ' mm'"
+label_class.placement = "CENTROID"
+label_class.visible = True
+
+# Save the project with changes
+aprx.save()
+
+print("✅ Symbology and labels applied successfully!")

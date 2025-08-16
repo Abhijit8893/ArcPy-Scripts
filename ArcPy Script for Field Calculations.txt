@@ -1,0 +1,14 @@
+import arcpy
+
+# Set the path to the feature class inside your geodatabase
+fc = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\2.6\INDIA_State_Boundary"
+
+
+# Add a new field called 'State_Area'
+arcpy.AddField_management(fc, "ArcPy_Area", "DOUBLE")
+print("Field added.")
+
+
+# Calculate the area in square kilometers
+arcpy.CalculateField_management(fc, "ArcPy_Area", "!shape.area@SQUAREKILOMETERS!", "PYTHON3")
+print("Field values calculated.")

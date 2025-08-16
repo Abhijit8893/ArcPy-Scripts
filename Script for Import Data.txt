@@ -1,0 +1,19 @@
+import arcpy
+import os
+
+# Set the path to the folder containing the shapefiles
+data_folder = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2 Data\USA"
+
+# Get a reference to the current project and map
+project = arcpy.mp.ArcGISProject("CURRENT")
+map_view = project.listMaps()[0]
+
+# Loop through every file in the folder
+for file in os.listdir(data_folder):
+    if file.endswith(".shp"):
+        shp_path = os.path.join(data_folder, file)
+
+        # Add each shapefile to the map
+        map_view.addDataFromPath(shp_path)
+
+print("All shapefiles have been added to the map.")

@@ -1,0 +1,17 @@
+import arcpy
+from arcpy import env
+arcpy.env.overwriteOutput = True
+arcpy.env.workspace = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\5.3"
+
+input_points = r"C:\\Users\\abhij\\OneDrive\\Desktop\\ArcGIS Pro + ArcPY\\2. Data\\5.3\\Hospitals.shp"
+output_buffer = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\5.3\Outputs\Hospitals_Buffer.shp"
+arcpy.Buffer_analysis(input_points, output_buffer, "2 Kilometers")
+
+input_features = r"C:\\Users\\abhij\\OneDrive\\Desktop\\ArcGIS Pro + ArcPY\\2. Data\\5.3\\North_American_Roads.shp"
+clip_features = r"C:\\Users\\abhij\\OneDrive\\Desktop\\ArcGIS Pro + ArcPY\\2. Data\\5.3\\Texas_State.shp"
+output_clip = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\5.3\Outputs\Texas_Roads.shp"
+arcpy.Clip_analysis(input_features, clip_features, output_clip)
+
+input_layers = [r"C:\\Users\\abhij\\OneDrive\\Desktop\\ArcGIS Pro + ArcPY\\2. Data\\5.3\\Buildings.shp", r"C:\\Users\\abhij\\OneDrive\\Desktop\\ArcGIS Pro + ArcPY\\2. Data\\5.3\\Business_Areas.shp"]
+output_intersect = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\5.3\Outputs\Buildings_in_BusinessZones.shp"
+arcpy.Intersect_analysis(input_layers, output_intersect)

@@ -1,0 +1,32 @@
+import arcpy
+import os
+
+# Set environment
+arcpy.env.overwriteOutput = True
+
+# Input and output folders
+input_folder = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\5.4"
+output_folder = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\5.5\Outputs"
+
+# List all DEM files in the input folder
+dem_list = [f for f in os.listdir(input_folder) if f.endswith(".tif")]
+for dem in dem_list:
+    # Full path to input DEM
+    in_dem = os.path.join(input_folder, dem)
+    base_name = os.path.splitext(dem)[0]
+
+    # Output paths
+    out_slope = os.path.join(output_folder, f"{base_name}_Slope.tif")
+    out_aspect = os.path.join(output_folder, f"{base_name}_Aspect.tif")
+    out_hillshade = os.path.join(output_folder, f"{base_name}_Hillshade.tif")
+
+    # Run Slope
+    arcpy.sa.Slope(in_dem).save(out_slope)
+
+    # Run Aspect
+    arcpy.sa.Aspect(in_dem).save(out_aspect)
+
+    # Run Hillshade
+    arcpy.sa.Hillshade(in_dem, azimuth=315, altitude=45).save(out_hillshade)
+
+    print(f"Processed: {base_name}")

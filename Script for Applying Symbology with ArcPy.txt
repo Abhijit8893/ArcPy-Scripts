@@ -1,0 +1,36 @@
+import arcpy
+import os
+
+# Set workspace folder where shapefiles are stored
+arcpy.env.workspace = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\4.3"
+
+# Access the current ArcGIS Pro project
+aprx = arcpy.mp.ArcGISProject("CURRENT")
+
+# Get the first map in the project (usually Map or Map1)
+map_obj = aprx.listMaps()[0]
+
+# Path to the symbology layer file (.lyrx)
+style_layer = r"C:\Users\abhij\OneDrive\Desktop\ArcGIS Pro + ArcPY\2. Data\4.3\World_Earthquakes_4.5+_(May2025).lyrx"
+
+# List of all months to loop through
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "July", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# Loop through each month's shapefile
+for month in months:
+    # Build shapefile name like 'Jan2024.shp'
+    shapefile_name = f"{month}2024.shp"
+    
+    # Full path (optional, since workspace is already set)
+    full_path = os.path.join(arcpy.env.workspace, shapefile_name)
+    
+    # Add the shapefile to the map
+    layer = map_obj.addDataFromPath(full_path)
+    
+    # Apply the symbology from the template layer
+    arcpy.ApplySymbologyFromLayer_management(layer, style_layer)
+    
+    print(f"✅ Symbology applied to: {shapefile_name}")
+    
+print("🎉 All monthly earthquake shapefiles styled successfully!")
